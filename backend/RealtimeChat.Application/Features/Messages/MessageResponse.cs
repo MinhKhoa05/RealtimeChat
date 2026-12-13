@@ -15,7 +15,6 @@ public class MessageResponse
     public object? Payload { get; set; }
 
     public IReadOnlyList<long>? MentionUserIds { get; set; }
-    public MessageResponse? ReplyToMessage { get; set; }
 
     public bool IsRecalled { get; set; }
 }

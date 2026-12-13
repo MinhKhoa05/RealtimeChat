@@ -11,7 +11,6 @@ public static class DependencyInjection
 
         services.AddScoped<SendTextMessageUseCase>();
         services.AddScoped<SendMediaMessageUseCase>();
-        services.AddScoped<SendStickerMessageUseCase>();
         services.AddScoped<RecallMessageUseCase>();
         services.AddScoped<GetMessagesUseCase>();
 

@@ -5,10 +5,7 @@ using RealtimeChat.Application.Features.Users;
 using RealtimeChat.Application.Features.Conversations;
 using RealtimeChat.Application.Features.Presence;
 using RealtimeChat.Application.Features.Messages;
-using RealtimeChat.Application.Features.Recommendations;
 using RealtimeChat.Application.Features.Media;
-using RealtimeChat.Application.Features.Stickers;
-using RealtimeChat.Application.Features.ShareTrip;
 using RealtimeChat.Application.Features.Calls;
 
 namespace RealtimeChat.Application;
@@ -23,10 +20,7 @@ public static class DependencyInjection
         services.AddMedia();
         services.AddMessages();
         services.AddPresence();
-        services.AddRecommendations();
         services.AddRelationships();
-        services.AddShareTrip();
-        services.AddStickers();
         services.AddUsers();
 
         return services;

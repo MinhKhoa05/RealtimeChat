@@ -29,14 +29,7 @@ public class SendTextMessageUseCase
         var mentionUserIds = await _context.Conversations.FilterMemberIdsAsync(conversationId, request.MentionUserIds, ct);
 
         // Lấy ReplyMessage nếu request có
-        Message? replyToMessage = null;
-        if (request.ReplyToMessageId.HasValue)
-        {
-            replyToMessage = await _context.Messages.FindAsync(request.ReplyToMessageId, ct)
-                ?? throw new NotFoundException();
-        }
-
-        var message = Message.CreateText(conversationId, senderId, request.Content, mentionUserIds, replyToMessage);
+        var message = Message.CreateText(conversationId, senderId, request.Content, mentionUserIds);
 
         _context.Messages.Add(message);
         await _context.SaveChangesAsync(ct);
@@ -49,5 +42,4 @@ public class SendTextMessageRequest
 {
     public required string Content { get; set; }
     public ICollection<long> MentionUserIds { get; set; } = [];
-    public long? ReplyToMessageId { get; set; }
 }

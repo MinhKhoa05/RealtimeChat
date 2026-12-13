@@ -28,16 +28,6 @@ public class MessageConfiguration : IEntityTypeConfiguration<Message>
             .HasForeignKey(x => x.CallId)
             .OnDelete(DeleteBehavior.SetNull);
 
-        builder.HasOne(x => x.Sticker)
-            .WithMany()
-            .HasForeignKey(x => x.StickerId)
-            .OnDelete(DeleteBehavior.SetNull);
-
-        builder.HasOne(x => x.ReplyToMessage)
-            .WithMany()
-            .HasForeignKey(x => x.ReplyToMessageId)
-            .OnDelete(DeleteBehavior.SetNull);
-
         builder.HasIndex(x => new
         {
             x.ConversationId,

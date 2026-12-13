@@ -13,8 +13,6 @@ public class ChatMessage
     public MessageType Type { get; private set; }
     public MessagePayload? Payload { get; private set; }
 
-    public string? ReplyToMessageId { get; private set; }
-
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime? RecalledAt { get; private set; }
 
@@ -25,8 +23,7 @@ public class ChatMessage
     public static ChatMessage Create(
         long conversationId,
         long senderId,
-        MessagePayload payload,
-        ChatMessage? replyTo = null)
+        MessagePayload payload)
     {
         var type = payload.ResolveType();
 
@@ -39,7 +36,6 @@ public class ChatMessage
             SenderId = senderId,
             Type = type,
             Payload = payload,
-            ReplyToMessageId = ResolveReplyId(conversationId, type, replyTo),
         };
     }
 
@@ -74,22 +70,5 @@ public class ChatMessage
         Payload = null;
         RecalledAt = now;
         return true;
-    }
-
-    private static string? ResolveReplyId(long conversationId, MessageType currentType, ChatMessage? replyTo)
-    {
-        if (replyTo is null)
-            return null;
-
-        if (currentType == MessageType.Call)
-            throw new DomainException("Call message cannot reply to another message.");
-
-        if (replyTo.ConversationId != conversationId)
-            throw new DomainException("Cannot reply to a message in another conversation.");
-
-        if (replyTo.Type == MessageType.System)
-            throw new DomainException("Cannot reply to a system message.");
-
-        return replyTo.Id;
     }
 }

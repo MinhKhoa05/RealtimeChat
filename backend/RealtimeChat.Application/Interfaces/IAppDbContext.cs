@@ -14,14 +14,6 @@ namespace RealtimeChat.Application.Interfaces
         DbSet<RefreshToken> RefreshTokens { get; }
         DbSet<Relationship> Relationships { get; }
         DbSet<User> Users { get; }
-        DbSet<Sticker> Stickers { get; }
-        DbSet<StickerCollection> StickerCollections { get; }
-        DbSet<UserStickerCollection> UserStickerCollections { get; }
-        DbSet<ShareTripSession> ShareTripSessions { get; }
-        DbSet<UserLiveLocation> UserLiveLocations { get; }
-        DbSet<Post> Posts { get; }
-        DbSet<PostLike> PostLikes { get; }
-        DbSet<Comment> Comments { get; }
 
         Task<int> SaveChangesAsync(CancellationToken ct);
     }

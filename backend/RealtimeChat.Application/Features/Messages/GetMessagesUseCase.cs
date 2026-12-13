@@ -30,10 +30,7 @@ public class GetMessagesUseCase
             .Where(x => x.ConversationId == conversationId)
             .Include(x => x.Media)
             .Include(x => x.Call)
-            .Include(x => x.Sticker)
             .Include(x => x.Mentions)
-            .Include(x => x.ReplyToMessage) 
-                .ThenInclude(x => x!.Mentions)
             .ToCursorPageAsync(request, ct);
 
         return messages.Map(MessageMapper.ToResponse);

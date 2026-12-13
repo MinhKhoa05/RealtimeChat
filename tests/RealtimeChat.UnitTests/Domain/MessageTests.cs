@@ -32,8 +32,6 @@ public class MessageTests
         message.Content.Should().Be("Hello");
         message.MediaId.Should().BeNull();
         message.CallId.Should().BeNull();
-        message.StickerId.Should().BeNull();
-        message.ReplyToMessageId.Should().BeNull();
         message.RecalledAt.Should().BeNull();
         message.Mentions.Should().BeEmpty();
     }
@@ -70,43 +68,6 @@ public class MessageTests
             DefaultConversationId, DefaultSenderId, "Hello", [DefaultMentionUserId]);
 
         message.Mentions.Should().BeEmpty();
-    }
-
-    [Fact]
-    public void CreateText_WithReplyToMessage_SetsReply()
-    {
-        var originalMessage = CreateDefault();
-
-        var message = Message.CreateText(
-            DefaultConversationId, DefaultOtherSenderId, "Reply",
-            replyToMessage: originalMessage);
-
-        message.ReplyToMessage.Should().BeSameAs(originalMessage);
-        message.ReplyToMessageId.Should().Be(originalMessage.Id);
-    }
-
-    [Fact]
-    public void CreateText_WhenReplyIsInAnotherConversation_ThrowsDomainException()
-    {
-        var originalMessage = CreateDefault(conversationId: DefaultOtherConversationId);
-
-        var act = () => Message.CreateText(
-            DefaultConversationId, DefaultSenderId, "Reply",
-            replyToMessage: originalMessage);
-
-        act.Should().Throw<DomainException>();
-    }
-
-    [Fact]
-    public void CreateText_WhenReplyingToSystemMessage_ThrowsDomainException()
-    {
-        var systemMessage = SystemMessageFactory.CreateMemberJoined(DefaultConversationId, DefaultSenderId);
-
-        var act = () => Message.CreateText(
-            DefaultConversationId, DefaultOtherSenderId, "Reply",
-            replyToMessage: systemMessage);
-
-        act.Should().Throw<DomainException>();
     }
 
     [Fact]

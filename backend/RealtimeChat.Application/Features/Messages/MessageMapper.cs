@@ -1,6 +1,5 @@
 using RealtimeChat.Application.Features.Calls;
 using RealtimeChat.Application.Features.Media;
-using RealtimeChat.Application.Features.Stickers;
 using RealtimeChat.Domain.Entities;
 using RealtimeChat.Domain.Enums;
 
@@ -24,11 +23,7 @@ public static class MessageMapper
 
             Payload = isRecalled ? null : MapPayload(message),
 
-            MentionUserIds = message.Mentions.Select(x => x.UserId).ToList(),
-
-            ReplyToMessage = message.ReplyToMessage is null
-                ? null
-                : ToReplyPreview(message.ReplyToMessage)
+            MentionUserIds = message.Mentions.Select(x => x.UserId).ToList()
         };
     }
 
@@ -37,9 +32,6 @@ public static class MessageMapper
         {
             MessageType.Media when message.Media is not null =>
                 MediaMapper.ToResponse(message.Media),
-
-            MessageType.Sticker when message.Sticker is not null =>
-                StickerMapper.ToResponse(message.Sticker),
 
             MessageType.Call when message.Call is not null =>
                 new CallResponse
@@ -52,17 +44,5 @@ public static class MessageMapper
                 },
 
             _ => null
-        };
-
-    private static MessageResponse ToReplyPreview(Message message) =>
-        new()
-        {
-            Id = message.Id,
-            SenderId = message.SenderId,
-            Type = message.Type,
-            Content = message.RecalledAt.HasValue ? null : message.Content,
-            IsRecalled = message.RecalledAt.HasValue,
-
-            MentionUserIds = message.Mentions.Select(x => x.UserId).ToList(),
         };
 }

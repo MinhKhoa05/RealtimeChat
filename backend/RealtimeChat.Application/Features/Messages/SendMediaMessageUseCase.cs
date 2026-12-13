@@ -29,14 +29,6 @@ public class SendMediaMessageUseCase
         var media = await _context.Medias.FirstOrDefaultAsync(x => x.PublicId == request.MediaPublicId, ct)
             ?? throw new NotFoundException();
 
-        // Lấy ReplyMessage nếu request có
-        Message? replyToMessage = null;
-        if (request.ReplyToMessageId.HasValue)
-        {
-            replyToMessage = await _context.Messages.FindAsync(request.ReplyToMessageId, ct)
-                ?? throw new NotFoundException();
-        }
-
         var message = Message.CreateMedia(conversationId, senderId, media);
 
         _context.Messages.Add(message);
@@ -49,5 +41,4 @@ public class SendMediaMessageUseCase
 public class SendMediaMessageRequest
 {
     public Guid MediaPublicId { get; set; }
-    public long? ReplyToMessageId { get; set; }
 }

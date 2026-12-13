@@ -60,42 +60,6 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
                     b.ToTable("Calls");
                 });
 
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.Comment", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<long>("AuthorId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("varchar(255)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<long>("PostId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AuthorId");
-
-                    b.HasIndex("DeletedAt");
-
-                    b.HasIndex("PostId", "CreatedAt");
-
-                    b.ToTable("Comments");
-                });
-
             modelBuilder.Entity("RealtimeChat.Domain.Entities.Conversation", b =>
                 {
                     b.Property<long>("Id")
@@ -255,13 +219,7 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
                     b.Property<DateTime?>("RecalledAt")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<long?>("ReplyToMessageId")
-                        .HasColumnType("bigint");
-
                     b.Property<long?>("SenderId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long?>("StickerId")
                         .HasColumnType("bigint");
 
                     b.Property<int>("Type")
@@ -273,61 +231,11 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("MediaId");
 
-                    b.HasIndex("ReplyToMessageId");
-
                     b.HasIndex("SenderId");
-
-                    b.HasIndex("StickerId");
 
                     b.HasIndex("ConversationId", "CreatedAt");
 
                     b.ToTable("Messages");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.Post", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<long>("AuthorId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Content")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<DateTime?>("DeletedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<int>("Privacy")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("AuthorId", "CreatedAt");
-
-                    b.ToTable("Posts");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.PostLike", b =>
-                {
-                    b.Property<long>("PostId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("PostId", "UserId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("PostLikes");
                 });
 
             modelBuilder.Entity("RealtimeChat.Domain.Entities.RefreshToken", b =>
@@ -399,124 +307,6 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
                     b.ToTable("Relationships");
                 });
 
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.ShareTripSession", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<long>("ConversationId")
-                        .HasColumnType("bigint");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<DateTime?>("EndedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<DateTime?>("EtaCalculatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<int?>("EtaMinutes")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("ExpiresAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<long>("OwnerId")
-                        .HasColumnType("bigint");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<string>("TripTitle")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("varchar(150)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ConversationId");
-
-                    b.HasIndex("OwnerId");
-
-                    b.ToTable("ShareTripSessions");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.Sticker", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<long>("CollectionId")
-                        .HasColumnType("bigint");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<string>("Label")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<long>("MediaId")
-                        .HasColumnType("bigint");
-
-                    b.Property<Guid>("PublicId")
-                        .HasColumnType("char(36)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CollectionId");
-
-                    b.HasIndex("MediaId");
-
-                    b.HasIndex("PublicId")
-                        .IsUnique();
-
-                    b.ToTable("Stickers");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.StickerCollection", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<string>("Label")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
-
-                    b.Property<long>("OwnerId")
-                        .HasColumnType("bigint");
-
-                    b.Property<Guid>("SharedKey")
-                        .HasColumnType("char(36)");
-
-                    b.Property<int>("Visibility")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("OwnerId");
-
-                    b.HasIndex("SharedKey")
-                        .IsUnique();
-
-                    b.ToTable("StickerCollections");
-                });
-
             modelBuilder.Entity("RealtimeChat.Domain.Entities.User", b =>
                 {
                     b.Property<long>("Id")
@@ -559,43 +349,6 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.UserLiveLocation", b =>
-                {
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
-                    b.Property<float?>("AccuracyMeters")
-                        .HasColumnType("float");
-
-                    b.Property<DateTime>("ReceivedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<DateTime>("RecordedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.HasKey("UserId");
-
-                    b.ToTable("UserLiveLocations");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.UserStickerCollection", b =>
-                {
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
-                    b.Property<long>("CollectionId")
-                        .HasColumnType("bigint");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime(6)");
-
-                    b.HasKey("UserId", "CollectionId");
-
-                    b.HasIndex("CollectionId");
-
-                    b.ToTable("UserStickerCollections");
-                });
-
             modelBuilder.Entity("RealtimeChat.Domain.Entities.Call", b =>
                 {
                     b.HasOne("RealtimeChat.Domain.Entities.User", "Caller")
@@ -613,25 +366,6 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
                     b.Navigation("Caller");
 
                     b.Navigation("Receiver");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.Comment", b =>
-                {
-                    b.HasOne("RealtimeChat.Domain.Entities.User", "Author")
-                        .WithMany()
-                        .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("RealtimeChat.Domain.Entities.Post", "Post")
-                        .WithMany()
-                        .HasForeignKey("PostId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Author");
-
-                    b.Navigation("Post");
                 });
 
             modelBuilder.Entity("RealtimeChat.Domain.Entities.Conversation", b =>
@@ -703,19 +437,9 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
                         .HasForeignKey("MediaId")
                         .OnDelete(DeleteBehavior.SetNull);
 
-                    b.HasOne("RealtimeChat.Domain.Entities.Message", "ReplyToMessage")
-                        .WithMany()
-                        .HasForeignKey("ReplyToMessageId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
                     b.HasOne("RealtimeChat.Domain.Entities.User", "Sender")
                         .WithMany()
                         .HasForeignKey("SenderId")
-                        .OnDelete(DeleteBehavior.SetNull);
-
-                    b.HasOne("RealtimeChat.Domain.Entities.Sticker", "Sticker")
-                        .WithMany()
-                        .HasForeignKey("StickerId")
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Call");
@@ -724,41 +448,7 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
 
                     b.Navigation("Media");
 
-                    b.Navigation("ReplyToMessage");
-
                     b.Navigation("Sender");
-
-                    b.Navigation("Sticker");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.Post", b =>
-                {
-                    b.HasOne("RealtimeChat.Domain.Entities.User", "Author")
-                        .WithMany()
-                        .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Author");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.PostLike", b =>
-                {
-                    b.HasOne("RealtimeChat.Domain.Entities.Post", "Post")
-                        .WithMany()
-                        .HasForeignKey("PostId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("RealtimeChat.Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Post");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("RealtimeChat.Domain.Entities.RefreshToken", b =>
@@ -791,102 +481,6 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.ShareTripSession", b =>
-                {
-                    b.HasOne("RealtimeChat.Domain.Entities.Conversation", "Conversation")
-                        .WithMany()
-                        .HasForeignKey("ConversationId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("RealtimeChat.Domain.Entities.User", "Owner")
-                        .WithMany()
-                        .HasForeignKey("OwnerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.OwnsOne("RealtimeChat.Domain.ValueObjects.GeoCoordinate", "Destination", b1 =>
-                        {
-                            b1.Property<long>("ShareTripSessionId")
-                                .HasColumnType("bigint");
-
-                            b1.Property<decimal>("Latitude")
-                                .HasPrecision(10, 7)
-                                .HasColumnType("decimal(10,7)");
-
-                            b1.Property<decimal>("Longitude")
-                                .HasPrecision(10, 7)
-                                .HasColumnType("decimal(10,7)");
-
-                            b1.HasKey("ShareTripSessionId");
-
-                            b1.ToTable("ShareTripSessions");
-
-                            b1.WithOwner()
-                                .HasForeignKey("ShareTripSessionId");
-                        });
-
-                    b.OwnsOne("RealtimeChat.Domain.ValueObjects.GeoCoordinate", "LastEtaLocation", b1 =>
-                        {
-                            b1.Property<long>("ShareTripSessionId")
-                                .HasColumnType("bigint");
-
-                            b1.Property<decimal>("Latitude")
-                                .HasPrecision(10, 7)
-                                .HasColumnType("decimal(10,7)");
-
-                            b1.Property<decimal>("Longitude")
-                                .HasPrecision(10, 7)
-                                .HasColumnType("decimal(10,7)");
-
-                            b1.HasKey("ShareTripSessionId");
-
-                            b1.ToTable("ShareTripSessions");
-
-                            b1.WithOwner()
-                                .HasForeignKey("ShareTripSessionId");
-                        });
-
-                    b.Navigation("Conversation");
-
-                    b.Navigation("Destination")
-                        .IsRequired();
-
-                    b.Navigation("LastEtaLocation");
-
-                    b.Navigation("Owner");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.Sticker", b =>
-                {
-                    b.HasOne("RealtimeChat.Domain.Entities.StickerCollection", "Collection")
-                        .WithMany("Stickers")
-                        .HasForeignKey("CollectionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("RealtimeChat.Domain.Entities.Media", "Media")
-                        .WithMany()
-                        .HasForeignKey("MediaId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Collection");
-
-                    b.Navigation("Media");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.StickerCollection", b =>
-                {
-                    b.HasOne("RealtimeChat.Domain.Entities.User", "Owner")
-                        .WithMany()
-                        .HasForeignKey("OwnerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Owner");
-                });
-
             modelBuilder.Entity("RealtimeChat.Domain.Entities.User", b =>
                 {
                     b.HasOne("RealtimeChat.Domain.Entities.Media", "AvatarMedia")
@@ -897,60 +491,6 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
                     b.Navigation("AvatarMedia");
                 });
 
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.UserLiveLocation", b =>
-                {
-                    b.HasOne("RealtimeChat.Domain.Entities.User", "User")
-                        .WithOne()
-                        .HasForeignKey("RealtimeChat.Domain.Entities.UserLiveLocation", "UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.OwnsOne("RealtimeChat.Domain.ValueObjects.GeoCoordinate", "Coordinate", b1 =>
-                        {
-                            b1.Property<long>("UserLiveLocationUserId")
-                                .HasColumnType("bigint");
-
-                            b1.Property<decimal>("Latitude")
-                                .HasPrecision(10, 7)
-                                .HasColumnType("decimal(10,7)");
-
-                            b1.Property<decimal>("Longitude")
-                                .HasPrecision(10, 7)
-                                .HasColumnType("decimal(10,7)");
-
-                            b1.HasKey("UserLiveLocationUserId");
-
-                            b1.ToTable("UserLiveLocations");
-
-                            b1.WithOwner()
-                                .HasForeignKey("UserLiveLocationUserId");
-                        });
-
-                    b.Navigation("Coordinate")
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.UserStickerCollection", b =>
-                {
-                    b.HasOne("RealtimeChat.Domain.Entities.StickerCollection", "Collection")
-                        .WithMany()
-                        .HasForeignKey("CollectionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("RealtimeChat.Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Collection");
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("RealtimeChat.Domain.Entities.Conversation", b =>
                 {
                     b.Navigation("Members");
@@ -959,11 +499,6 @@ namespace RealtimeChat.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("RealtimeChat.Domain.Entities.Message", b =>
                 {
                     b.Navigation("Mentions");
-                });
-
-            modelBuilder.Entity("RealtimeChat.Domain.Entities.StickerCollection", b =>
-                {
-                    b.Navigation("Stickers");
                 });
 #pragma warning restore 612, 618
         }

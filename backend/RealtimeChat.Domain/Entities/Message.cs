@@ -22,13 +22,7 @@ public class Message
 
     public long? CallId { get; private set; }
     public Call? Call { get; private set; }
-
-    public long? StickerId { get; private set; }
-    public Sticker? Sticker { get; private set; }
     //
-
-    public long? ReplyToMessageId { get; private set; }
-    public Message? ReplyToMessage { get; private set; }
 
     public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
     public DateTime? RecalledAt { get; private set; }
@@ -44,7 +38,7 @@ public class Message
 
     # region Create
 
-    public static Message CreateText(long conversationId, long senderId, string content, ICollection<long>? mentionUserIds = null, Message? replyToMessage = null)
+    public static Message CreateText(long conversationId, long senderId, string content, ICollection<long>? mentionUserIds = null)
     {
         if (string.IsNullOrWhiteSpace(content))
             throw new DomainException("Message content cannot be empty.");
@@ -59,9 +53,6 @@ public class Message
 
         message.AddMentions(mentionUserIds);
 
-        if (replyToMessage is not null)
-            message.SetReplyTo(replyToMessage);
-
         return message;
     }
 
@@ -74,18 +65,6 @@ public class Message
             Type = MessageType.Media,
             MediaId = media.Id,
             Media = media,
-        };
-    }
-
-    public static Message CreateSticker(long conversationId, long senderId, Sticker sticker)
-    {
-        return new Message
-        {
-            ConversationId = conversationId,
-            SenderId = senderId,
-            Type = MessageType.Sticker,
-            StickerId = sticker.Id,
-            Sticker = sticker,
         };
     }
 
@@ -139,18 +118,6 @@ public class Message
         _mentions.Clear();
         RecalledAt = now;
         return true;
-    }
-
-    private void SetReplyTo(Message message)
-    {
-        if (ConversationId != message.ConversationId)
-            throw new DomainException("Cannot reply to a message in another conversation.");
-
-        if (message.Type == MessageType.System)
-            throw new DomainException("Cannot reply to a system message.");
-
-        ReplyToMessageId = message.Id;
-        ReplyToMessage = message;
     }
 
     private void AddMentions(ICollection<long>? mentionUserIds)

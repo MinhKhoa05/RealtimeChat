@@ -49,7 +49,8 @@ public class Call
         if (Status == CallStatus.Accepted)
             return false;
 
-        EnsureStatus(CallStatus.Ringing, "accepted");
+        if (Status != CallStatus.Ringing)
+            throw new DomainException("Call cannot be accepted.");
 
         Status = CallStatus.Accepted;
         StartedAt = now;
@@ -64,7 +65,8 @@ public class Call
         if (Status == CallStatus.Rejected)
             return false;
 
-        EnsureStatus(CallStatus.Ringing, "rejected");
+        if (Status != CallStatus.Ringing)
+            throw new DomainException("Call cannot be rejected.");
 
         Status = CallStatus.Rejected;
         return true;
@@ -78,7 +80,8 @@ public class Call
         if (Status == CallStatus.Cancelled)
             return false;
 
-        EnsureStatus(CallStatus.Ringing, "cancelled");
+        if (Status != CallStatus.Ringing)
+            throw new DomainException("Call cannot be cancelled.");
 
         Status = CallStatus.Cancelled;
         return true;
@@ -89,7 +92,8 @@ public class Call
         if (Status == CallStatus.Missed)
             return false;
 
-        EnsureStatus(CallStatus.Ringing, "marked as missed");
+        if (Status != CallStatus.Ringing)
+            throw new DomainException("Call cannot be marked as missed.");
 
         Status = CallStatus.Missed;
         return true;
@@ -103,7 +107,8 @@ public class Call
         if (Status == CallStatus.Ended)
             return false;
 
-        EnsureStatus(CallStatus.Accepted, "ended");
+        if (Status != CallStatus.Accepted)
+            throw new DomainException("Call cannot be ended.");
 
         if (now < StartedAt!.Value)
             throw new DomainException("Call end time cannot be earlier than start time.");
@@ -111,11 +116,5 @@ public class Call
         Status = CallStatus.Ended;
         EndedAt = now;
         return true;
-    }
-
-    private void EnsureStatus(CallStatus expectedStatus, string action)
-    {
-        if (Status != expectedStatus)
-            throw new DomainException($"Call cannot be {action}.");
     }
 }

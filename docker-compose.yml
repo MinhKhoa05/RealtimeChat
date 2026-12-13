@@ -25,6 +25,21 @@ services:
       retries: 10
       start_period: 30s
 
+  mongo:
+    image: mongo:7
+    container_name: realtime_chat_mongo
+    restart: unless-stopped
+
+    volumes:
+      - mongo_data:/data/db
+
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
 
   api:
     build:
@@ -39,6 +54,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
 
       ConnectionStrings__DefaultConnection: "Server=db;Port=3306;Database=realtime_chat_db;User=realtime_chat_user;Password=${DB_PASSWORD}"
+      ConnectionStrings__MongoConnection: "mongodb://mongo:27017/realtime_chat_mongo"
 
       Jwt__Key: ${Jwt__Key:?Set Jwt__Key in .env}
       App__BaseUrl: ${App__BaseUrl:?Set App__BaseUrl in .env}
@@ -49,6 +65,8 @@ services:
 
     depends_on:
       db:
+        condition: service_healthy
+      mongo:
         condition: service_healthy
 
   frontend:
@@ -80,4 +98,5 @@ services:
 
 volumes:
   db_data:
+  mongo_data:
   media_data:
